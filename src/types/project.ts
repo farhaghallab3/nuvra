@@ -10,7 +10,7 @@ export type ProjectCategory =
 export interface ProjectImage {
   src: string
   alt: string
-  layout: 'wide' | 'landscape' | 'portrait' | 'showcase'
+  layout: 'wide' | 'landscape' | 'portrait'
 }
 
 export interface Project {

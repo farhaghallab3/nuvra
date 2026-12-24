@@ -16,10 +16,12 @@ export default function Footer() {
           <span className="brand-mark" aria-hidden="true">N</span>
           <span>{siteConfig.name}</span>
         </Link>
-        <div className="footer-links">
-          <a href={`mailto:${siteConfig.email}`}>Email</a>
-          <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">WhatsApp</a>
-        </div>
+        {(siteConfig.email || siteConfig.whatsappNumber) && (
+          <div className="footer-links">
+            {siteConfig.email && <a href={`mailto:${siteConfig.email}`}>Email</a>}
+            {siteConfig.whatsappNumber && <a href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noreferrer">WhatsApp</a>}
+          </div>
+        )}
         <p>© {currentYear} {siteConfig.name}</p>
       </div>
     </footer>

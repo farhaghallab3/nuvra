@@ -113,7 +113,7 @@ img { display:block; max-width:100%; }
 .page-hero h1 { margin:0; font-family:var(--font-display); font-size:clamp(72px,11vw,160px); line-height:.84; letter-spacing:-.045em; font-weight:400; }
 .work-section { padding:30px 3.5vw 100px; }
 .filter-bar { min-height:82px; display:flex; align-items:center; gap:28px; overflow-x:auto; scrollbar-width:none; }
-.filter-bar button { border:0; background:none; color:var(--muted); padding:8px 0; white-space:nowrap; cursor:pointer; font-size:12px; }
+.filter-bar button { min-height:44px; border:0; background:none; color:var(--muted); padding:8px 0; white-space:nowrap; cursor:pointer; font-size:12px; }
 .filter-bar button.active { color:var(--ink); border-bottom:1px solid var(--ink); }
 .result-count { margin:24px 0 28px; text-align:right; text-transform:uppercase; font-size:10px; letter-spacing:.12em; }
 .work-grid .project-card { grid-column:span 6; margin-bottom:45px; }
@@ -146,7 +146,6 @@ img { display:block; max-width:100%; }
 .project-gallery img[data-layout="wide"] { grid-column:span 8; aspect-ratio:16/10; object-fit:cover; }
 .project-gallery img[data-layout="landscape"] { grid-column:span 8; aspect-ratio:4/3; object-fit:cover; }
 .project-gallery img[data-layout="portrait"] { grid-column:span 4; width:min(100%,390px); justify-self:center; }
-.project-gallery img[data-layout="showcase"] { grid-column:span 12; }
 .project-cta { min-height:420px; background:var(--ink); color:var(--paper); display:grid; grid-template-columns:25% 1fr; align-content:center; padding:70px 3.5vw; }
 .project-cta h2 { margin:0 0 55px; grid-column:2; max-width:800px; font-family:var(--font-display); font-size:clamp(50px,7vw,96px); line-height:.94; letter-spacing:-.035em; font-weight:400; }
 .cta-link { grid-column:2; display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.4); padding:14px 0; width:min(600px,100%); text-transform:uppercase; font-size:11px; letter-spacing:.1em; }
@@ -188,6 +187,8 @@ img { display:block; max-width:100%; }
 .contact-options a { min-height:64px; display:grid; grid-template-columns:24px 90px 1fr; align-items:center; border-bottom:1px solid var(--line); font-size:12px; }
 .contact-options svg { width:16px; }
 .contact-options a span { justify-self:end; color:var(--muted); }
+.contact-unavailable-panel { padding:70px 5vw; display:flex; flex-direction:column; justify-content:center; }
+.contact-unavailable-panel p:last-child { max-width:420px; line-height:1.55; color:var(--muted); }
 .brief-form { padding:70px 5vw; display:flex; flex-direction:column; gap:38px; }
 .form-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 .brief-form label { display:flex; flex-direction:column; gap:12px; text-transform:uppercase; font-size:10px; letter-spacing:.11em; }
@@ -208,7 +209,7 @@ img { display:block; max-width:100%; }
   .site-header { grid-template-columns:1fr auto; height:68px; }
   .desktop-nav { display:none; }
   .header-cta { display:none; }
-  .menu-button { display:grid; place-items:center; width:42px; height:42px; }
+  .menu-button { display:grid; place-items:center; width:44px; height:44px; }
   .mobile-menu { display:block; position:fixed; inset:68px 0 0; background:var(--ink); color:var(--paper); transform:translateX(100%); visibility:hidden; pointer-events:none; transition:transform .35s cubic-bezier(.22,1,.36,1), visibility .35s; z-index:90; }
   .mobile-menu.open { transform:translateX(0); visibility:visible; pointer-events:auto; }
   .mobile-menu nav { display:flex; flex-direction:column; padding:30px 5vw; }
@@ -281,9 +282,8 @@ img { display:block; max-width:100%; }
   .story-columns { grid-template-columns:1fr; gap:20px; }
   .technology-list { margin-top:50px; }
   .project-gallery { grid-template-columns:1fr; padding:0 20px 70px; }
-  .project-gallery img[data-layout="wide"], .project-gallery img[data-layout="landscape"] { grid-column:1; aspect-ratio:16/10; }
+  .project-gallery img[data-layout="wide"], .project-gallery img[data-layout="landscape"] { grid-column:1; aspect-ratio:auto; object-fit:contain; }
   .project-gallery img[data-layout="portrait"] { grid-column:1; }
-  .project-gallery img[data-layout="showcase"] { grid-column:1; }
   .project-cta { padding:60px 20px; }
   .project-cta h2 { font-size:50px; }
   .services-list { padding:0 20px; }

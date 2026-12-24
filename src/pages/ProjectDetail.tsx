@@ -12,6 +12,12 @@ export default function ProjectDetail() {
   if (!project) return <section className="page-hero"><h1>Project not found.</h1><Link className="text-link" to="/work"><ArrowLeft /> Back to work</Link></section>
   const related = projects.filter((item) => item.id !== project.id).slice(0, 2)
   const message = `Hello, I saw your ${project.title} project and would like to build something similar. Can we discuss my project?`
+  const emailInquiryUrl = siteConfig.email
+    ? `mailto:${siteConfig.email}?subject=${encodeURIComponent(`A project like ${project.title}`)}&body=${encodeURIComponent(message)}`
+    : undefined
+  const inquiryUrl = siteConfig.whatsappNumber
+    ? createWhatsAppUrl(siteConfig.whatsappNumber, message)
+    : emailInquiryUrl
 
   return (
     <>
@@ -49,11 +55,13 @@ export default function ProjectDetail() {
           {project.gallery.map((image) => <img key={image.src} src={image.src} alt={image.alt} data-layout={image.layout} loading="lazy" />)}
         </section>
       )}
-      <section className="project-cta">
-        <p className="eyebrow">Start a project</p>
-        <h2>Want something in this direction?</h2>
-        <a className="cta-link" href={createWhatsAppUrl(siteConfig.whatsappNumber, message)} target="_blank" rel="noreferrer">Discuss a similar project <ArrowUpRight /></a>
-      </section>
+      {inquiryUrl && (
+        <section className="project-cta">
+          <p className="eyebrow">Start a project</p>
+          <h2>Want something in this direction?</h2>
+          <a className="cta-link" href={inquiryUrl} target={siteConfig.whatsappNumber ? '_blank' : undefined} rel={siteConfig.whatsappNumber ? 'noreferrer' : undefined}>Discuss a similar project <ArrowUpRight /></a>
+        </section>
+      )}
       {project.showGithub && project.githubUrl && <a className="external-link" href={project.githubUrl} target="_blank" rel="noreferrer">View code <ExternalLink /></a>}
       <section className="section related-section">
         <div className="section-heading"><p><span>Next</span> Related projects</p></div>

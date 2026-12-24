@@ -13,7 +13,7 @@ export default function Work() {
     <>
       <SEO title="Work" description="Explore selected digital projects, concepts, interfaces, and experiences from NUVRA." />
       <section className="page-hero">
-        <p className="eyebrow">Selected work / live projects</p>
+        <p className="eyebrow">Selected work / studio projects</p>
         <h1>Work with<br />a pulse.</h1>
       </section>
       <section className="work-section">
