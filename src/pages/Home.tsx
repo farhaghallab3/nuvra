@@ -55,7 +55,12 @@ export default function Home() {
         <div className="service-preview-list">
           {services.slice(0, 5).map((service) => (
             <Link key={service.id} to="/services" className="service-preview-row">
-              <span>{service.number}</span><h3>{service.title}</h3><ArrowUpRight />
+              <span>{service.number}</span>
+              <div className="service-preview-copy">
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </div>
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           ))}
         </div>
